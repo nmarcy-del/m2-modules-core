@@ -1,5 +1,7 @@
 # Del001 Core
 
+[![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?style=flat&logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/del001)
+
 Shared administration navigation for Del001 Magento extensions. The 1.0 series provides the shared menu, configuration tab and independent menu permission used by compatible extensions.
 
 ## Compatibility
