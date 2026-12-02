@@ -1,0 +1,10 @@
+/* Keep the native label, focus state and navigation behavior. */
+.admin__menu .level-0.item-del001 > a::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 30px;
+    margin: 0 auto 5px;
+    padding: 0;
+    background: url('../images/logo.png') center / contain no-repeat;
+}

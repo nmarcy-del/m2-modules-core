@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Del001_Core::del001" title="Del001" module="Del001_Core"
+             sortOrder="95" resource="Del001_Core::del001"/>
+    </menu>
+</config>
