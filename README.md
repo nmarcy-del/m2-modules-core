@@ -1,14 +1,14 @@
 # Del001 Core
 
-Shared administration navigation for Del001 Magento extensions. Version 1.0.0 is an unpublished development candidate.
+Shared administration navigation for Del001 Magento extensions. The 1.0 series provides the shared menu, configuration tab and independent menu permission used by compatible extensions.
 
 ## Compatibility
 
-Targets Magento Open Source 2.4.6–2.4.9 with the PHP versions supported by each Magento release (package range PHP 8.1–8.5). Runtime qualification on all four Magento versions is required before release. No storefront output, database schema, configuration writes, new controllers, authentication changes, telemetry, or external assets.
+Targets Magento Open Source 2.4.6–2.4.9 with the PHP versions supported by each Magento release (package range PHP 8.1–8.5). Isolated native runtime checks have passed on five Magento/PHP combinations. Installation of the GitHub candidate through Composer has also passed on Magento 2.4.6 / PHP 8.1 and 2.4.9 / PHP 8.5. See [qualification results and remaining checks](docs/qualification.md) for the exact scope and limitations. No storefront output, database schema, configuration writes, new controllers, authentication changes, telemetry, or external assets.
 
 ## Installation
 
-The package is `del001/magento2-core`. Once published, consuming extensions should require `^1.0` and Composer will install it automatically. For unpublished candidates use local Composer path repositories with a local `1.0.0` version override. Do not combine app/code and Composer copies. Enable `Del001_Core` before/with its consumers and use the standard Magento installation/upgrade and deployment workflow. Keep backups. Do not disable/remove Core while dependent extensions are enabled.
+The package is `del001/magento2-core`. Once a stable version is available from the configured Composer repositories, consuming extensions should require `^1.0` and Composer will resolve the dependency. For development only, a GitHub VCS repository can be used with an explicitly pinned candidate reference. A local Composer path repository with a local `1.0.0` version override is an alternative for unpublished changes. Do not combine app/code and Composer copies. Enable `Del001_Core` before/with its consumers and use the standard Magento installation/upgrade and deployment workflow. Keep backups. Do not disable/remove Core while dependent extensions are enabled.
 
 ## Stable integration contract
 
@@ -35,10 +35,18 @@ The example is documentation, not a registered module. Native Magento menu check
 
 ## Qualification
 
-Run `php Test/Standalone/menu-visibility.php` for isolated logic tests (test doubles, not real Magento ACL). Validate the merged XML, module dependencies, real menu and CSS on Magento 2.4.6, 2.4.7, 2.4.8 and 2.4.9. Test Core alone, one extension, multiple extensions or a temporary test consumer, disabling/removing a consumer, all-access role, neither grant, menu-only grant, child-only grant, menu + permitted child and menu + denied child. Check direct unauthorized URLs as well as menu visibility; no duplicate entries, no frontend assets, no auth/CSP changes. Perform DI compilation, static deployment and rollback in isolated labs. See `docs/qualification.md`.
+Run `php Test/Standalone/menu-visibility.php` for isolated logic tests (test doubles, not real Magento ACL). Validate the merged XML, module dependencies, real menu and CSS on Magento 2.4.6, 2.4.7, 2.4.8 and 2.4.9. Test Core alone, one extension, multiple extensions or a temporary test consumer, disabling/removing a consumer, all-access role, neither grant, menu-only grant, child-only grant, menu + permitted child and menu + denied child. Check direct unauthorized URLs as well as menu visibility; no duplicate entries, no frontend assets, no auth/CSP changes. Perform DI compilation, static deployment and rollback in isolated labs. See `docs/qualification.md` for completed checks and remaining coverage; an isolated runtime or package-installation PASS is not an exhaustive ACL or production-security validation.
 
 ## Development
 
-Canonical repository: `https://github.com/nmarcy-del/m2-modules-core`. Stable branch `master`, integration branch `develop`, feature branches as needed. No published release until all required qualification passes. The bundled navigation logo is the Del001 icon supplied by the project owner, reused from the verified AdminUiColorSwap source.
+Canonical repository: `https://github.com/nmarcy-del/m2-modules-core`. Stable branch `master`, integration branch `develop`, feature branches as needed. See `docs/qualification.md` for qualification results and coverage limits. The bundled navigation logo is the Del001 icon supplied by the project owner, reused from the verified AdminUiColorSwap source.
 
-License: [GPL-3.0-only](LICENSE).
+## Support
+
+If this project saves you time, you can support its development with a coffee. Thank you!
+
+[![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?style=flat&logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/del001)
+
+## License
+
+[GPL-3.0-only](LICENSE).
